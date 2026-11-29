@@ -8,6 +8,11 @@ const PROTOCOL_PREFIX = `${PROTOCOL_SCHEME}://`;
 let mainWindow = null;
 let pendingUrl = null;
 
+app.setAboutPanelOptions({
+  applicationName: 'Jitsi Meet Simple',
+  applicationVersion: `${app.getVersion()} (Electron ${process.versions.electron})`
+});
+
 function protocolUrlToHttps(url) {
   if (url && url.startsWith(PROTOCOL_PREFIX)) {
     return url.replace(PROTOCOL_PREFIX, 'https://');
@@ -55,7 +60,23 @@ if (!gotTheLock) {
 }
 
 function createWindow() {
-  if (process.platform !== 'darwin') {
+  if (process.platform === 'darwin') {
+    const applicationMenu = Menu.buildFromTemplate([
+      {
+        label: app.name,
+        submenu: [
+          { role: 'about' },
+          { type: 'separator' },
+          { role: 'hide' },
+          { role: 'hideOthers' },
+          { role: 'unhide' },
+          { type: 'separator' },
+          { role: 'quit' }
+        ]
+      }
+    ]);
+    Menu.setApplicationMenu(applicationMenu);
+  } else {
     Menu.setApplicationMenu(null);
   }
 
