@@ -9,8 +9,7 @@ let mainWindow = null;
 let pendingUrl = null;
 
 app.setAboutPanelOptions({
-  applicationName: 'Jitsi Meet Simple',
-  applicationVersion: `${app.getVersion()} (Electron ${process.versions.electron})`
+  applicationVersion: `${app.getVersion()} (using Electron ${process.versions.electron})`
 });
 
 function protocolUrlToHttps(url) {
