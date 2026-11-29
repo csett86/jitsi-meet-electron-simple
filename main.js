@@ -8,6 +8,10 @@ const PROTOCOL_PREFIX = `${PROTOCOL_SCHEME}://`;
 let mainWindow = null;
 let pendingUrl = null;
 
+app.setAboutPanelOptions({
+  applicationVersion: `${app.getVersion()} (using Electron ${process.versions.electron})`
+});
+
 function protocolUrlToHttps(url) {
   if (url && url.startsWith(PROTOCOL_PREFIX)) {
     return url.replace(PROTOCOL_PREFIX, 'https://');
