@@ -60,23 +60,7 @@ if (!gotTheLock) {
 }
 
 function createWindow() {
-  if (process.platform === 'darwin') {
-    const applicationMenu = Menu.buildFromTemplate([
-      {
-        label: app.name,
-        submenu: [
-          { role: 'about' },
-          { type: 'separator' },
-          { role: 'hide' },
-          { role: 'hideOthers' },
-          { role: 'unhide' },
-          { type: 'separator' },
-          { role: 'quit' }
-        ]
-      }
-    ]);
-    Menu.setApplicationMenu(applicationMenu);
-  } else {
+  if (process.platform !== 'darwin') {
     Menu.setApplicationMenu(null);
   }
 
